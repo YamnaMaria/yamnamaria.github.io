@@ -34,3 +34,15 @@ button:focus-visible, a:focus-visible { outline:2px solid #A78BFA; outline-offse
 .tag { display:inline-flex; align-items:center; border-radius:999px; background:rgba(139,92,246,.12); color:#C4B5FD; padding:7px 11px; font-size:10px; font-weight:800; letter-spacing:.01em; border:1px solid rgba(139,92,246,.16); }
 .dark .tag { background:rgba(139,92,246,.12); color:#C4B5FD; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } .reveal {opacity:1;transform:none;} }
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+@media (max-width: 639px) {
+    .stats-section {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
