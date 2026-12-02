@@ -38,11 +38,27 @@ button:focus-visible, a:focus-visible { outline:2px solid #A78BFA; outline-offse
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-item {
+    min-width: 0;
+    padding: 0.5rem;
 }
 
 @media (max-width: 639px) {
     .stats-section {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    .stat-item p:first-child {
+        font-size: 1.5rem;
+    }
+
+    .stat-item p:last-child {
+        font-size: 10px;
+        line-height: 1.5;
     }
 }
