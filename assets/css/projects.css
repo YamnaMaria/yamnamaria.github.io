@@ -1,0 +1,30 @@
+/* Project screenshots: responsive, contained, and consistent across cards/details. */
+.project-preview {
+  display: block;
+  width: 100%;
+  height: 12rem;
+  object-fit: contain;
+  background: #080d1a;
+}
+.project-hero-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 1rem;
+}
+.project-gallery-image {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: .75rem;
+}
+/* Project cards use explicit, accessible destination links instead of ambiguous whole-card clicks. */
+.project-card a { display: inline-flex; align-items: center; gap: .25rem; border-radius: 9999px; }
+.project-card a:focus-visible { outline: 2px solid #a78bfa; outline-offset: 4px; }
+.project-card a[href*="play.google.com"] { padding: .65rem 1rem; background: rgba(124, 58, 237, .18); border: 1px solid rgba(167, 139, 250, .35); }
+.project-card a[href^="project.html"] { padding: .55rem .9rem; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.1); }
+.project-hero-frame.image-missing::after { content: "Screenshot preview unavailable"; color: #94a3b8; font-size: .85rem; }
+

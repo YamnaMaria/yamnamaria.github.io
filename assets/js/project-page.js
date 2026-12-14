@@ -1,60 +1,33 @@
 document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('projectContent');
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get('id');
-  const project = window.portfolioProjects?.[id];
-
+  if (!container || !window.portfolioProjects) return;
+  const id = new URLSearchParams(window.location.search).get('id');
+  const project = window.portfolioProjects[id];
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   if (!project) {
     document.title = 'Project Not Found — Yamna Maria';
-    container.innerHTML = `
-      <div class="rounded-[2rem] border border-white/10 bg-[#111827] p-8 sm:p-12">
-        <p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">Project not found</p>
-        <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight">This project link doesn't exist.</h1>
-        <p class="mt-5 text-slate-400 leading-7">Choose a project from the portfolio to view its details.</p>
-        <a href="index.html#projects" class="mt-8 inline-flex rounded-full bg-violet-600 px-6 py-4 text-sm font-extrabold text-white">Browse projects <i class="fa-solid fa-arrow-right ml-3"></i></a>
-      </div>`;
+    container.innerHTML = `<div class="rounded-[2rem] border border-white/10 bg-[#111827] p-8 sm:p-12"><p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">Project not found</p><h1 class="mt-5 text-4xl sm:text-5xl font-extrabold">This project link doesn't exist.</h1><p class="mt-5 text-slate-400 leading-7">Choose a project from the portfolio to view its details.</p><a href="index.html#projects" class="mt-8 inline-flex rounded-full bg-violet-600 px-6 py-4 text-sm font-extrabold text-white">Browse projects <i class="fa-solid fa-arrow-right ml-3"></i></a></div>`;
     return;
   }
-
   document.title = `${project.title} — Project Details | Yamna Maria`;
-  const list = items => items.map(item => `<li class="flex items-start gap-3 text-sm leading-7 text-slate-300"><span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-violet-400"></span>${item}</li>`).join('');
-  const tags = items => items.map(item => `<span class="tag">${item}</span>`).join('');
-
+  const list = items => (items || []).map(item => `<li class="flex items-start gap-3 text-sm leading-7 text-slate-300"><span class="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-violet-400"></span>${escapeHTML(item)}</li>`).join('');
+  const tags = items => (items || []).map(item => `<span class="tag">${escapeHTML(item)}</span>`).join('');
+  const images = (project.images || []).filter(Boolean);
+  const hero = images.length ? `<img src="./assets/images/projects/${encodeURIComponent(images[0])}" alt="${escapeHTML(project.title)} project screenshot" class="project-hero-image" onerror="this.closest('.project-hero-frame').classList.add('image-missing');this.remove()">` : `<div class="w-40 h-40 rounded-[2.5rem] border border-white/15 bg-white/[.06] shadow-2xl grid place-items-center"><i class="fa-solid ${escapeHTML(project.icon || 'fa-code')} text-6xl text-violet-300"></i></div>`;
+  const gallery = images.length ? `<section class="mt-14"><div class="flex flex-wrap items-end justify-between gap-3"><div><p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">Visual showcase</p><h2 class="mt-3 text-2xl font-extrabold">Project screenshots</h2></div><p class="text-xs text-slate-500">${images.length} image${images.length===1?'':'s'}</p></div><div class="mt-6 grid sm:grid-cols-2 ${images.length>2?'xl:grid-cols-3':''} gap-5">${images.map((image,index)=>`<figure class="rounded-2xl border border-white/10 bg-[#111827] p-3"><img src="./assets/images/projects/${encodeURIComponent(image)}" alt="${escapeHTML(project.title)} screenshot ${index+1}" loading="lazy" class="project-gallery-image"><figcaption class="px-1 pt-3 text-xs text-slate-500">Screen ${index+1}</figcaption></figure>`).join('')}</div></section>` : `<section class="mt-12 rounded-2xl border border-dashed border-white/15 p-6 text-sm text-slate-400">Project screenshots can be added here when you share them.</section>`;
+  const external = project.url ? `<a href="${escapeHTML(project.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 rounded-full bg-violet-600 px-6 py-4 text-sm font-extrabold text-white hover:bg-violet-500 transition"><i class="fa-brands fa-google-play"></i>${escapeHTML(project.linkLabel || 'Open project')}<i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : '';
   container.innerHTML = `
-    <a href="index.html#projects" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-violet-300 transition mb-10"><i class="fa-solid fa-arrow-left"></i> Back to all projects</a>
-    <div class="grid lg:grid-cols-[1fr_.72fr] gap-10 lg:gap-14 items-center">
-      <div>
-        <p class="text-xs font-extrabold tracking-[.22em] uppercase text-violet-400">${project.category}</p>
-        <h1 class="mt-5 text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-.065em] leading-[1.02]">${project.title}<span class="text-violet-400">.</span></h1>
-        <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">${project.summary}</p>
-        <div class="mt-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[.04] px-4 py-3 text-xs font-bold text-slate-300"><span class="w-2 h-2 rounded-full bg-violet-400"></span>${project.status}</div>
-      </div>
-      <div class="relative min-h-[280px] sm:min-h-[340px] rounded-[2rem] border border-white/10 bg-[#111827] overflow-hidden flex items-center justify-center">
-        <div class="absolute w-64 h-64 rounded-full bg-violet-600/20 blur-[90px]"></div>
-        <div class="absolute w-44 h-44 rounded-full bg-blue-500/10 blur-[70px] bottom-0 right-0"></div>
-        <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-[2.5rem] border border-white/15 bg-white/[.06] shadow-2xl grid place-items-center">
-          <i class="fa-solid ${project.icon} text-6xl sm:text-7xl text-violet-300"></i>
-          <span class="absolute -bottom-4 rounded-full border border-white/10 bg-[#080D1A] px-4 py-2 text-[10px] font-extrabold tracking-[.18em] text-slate-300">PROJECT OVERVIEW</span>
-        </div>
-      </div>
+    <a href="index.html#projects" class="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-violet-300 transition mb-9"><i class="fa-solid fa-arrow-left"></i> Back to all projects</a>
+    <div class="grid lg:grid-cols-[1fr_.8fr] gap-10 lg:gap-14 items-center">
+      <div><p class="text-xs font-extrabold tracking-[.22em] uppercase text-violet-400">${escapeHTML(project.category)}</p><h1 class="mt-5 text-5xl sm:text-6xl font-extrabold tracking-[-.065em] leading-[1.02]">${escapeHTML(project.title)}<span class="text-violet-400">.</span></h1><p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">${escapeHTML(project.summary)}</p><div class="mt-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[.04] px-4 py-3 text-xs font-bold text-slate-300"><span class="w-2 h-2 rounded-full bg-violet-400"></span>${escapeHTML(project.status)}</div>${external?`<div class="mt-7">${external}</div>`:''}</div>
+      <div class="project-hero-frame relative min-h-[280px] sm:min-h-[340px] rounded-[2rem] border border-white/10 bg-[#111827] overflow-hidden flex items-center justify-center p-3">${hero}</div>
     </div>
-    <div class="mt-16 grid lg:grid-cols-[1.2fr_.8fr] gap-6">
-      <section class="rounded-[1.8rem] border border-white/10 bg-[#111827] p-7 sm:p-9">
-        <p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">01 / Overview</p>
-        <h2 class="mt-4 text-2xl font-extrabold">About this project</h2>
-        <p class="mt-5 text-sm leading-8 text-slate-300">${project.overview}</p>
-        <div class="mt-8 rounded-2xl border border-violet-400/15 bg-violet-500/[.06] p-5"><p class="text-xs font-extrabold text-violet-300">Project note</p><p class="mt-2 text-sm leading-7 text-slate-400">${project.note}</p></div>
-      </section>
-      <section class="rounded-[1.8rem] border border-white/10 bg-[#111827] p-7 sm:p-9">
-        <p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">02 / Project focus</p>
-        <h2 class="mt-4 text-2xl font-extrabold">What it involves</h2>
-        <ul class="mt-6 space-y-3">${list(project.focus)}</ul>
-      </section>
+    ${gallery}
+    <div class="mt-14 grid lg:grid-cols-[1.2fr_.8fr] gap-6">
+      <section class="rounded-[1.8rem] border border-white/10 bg-[#111827] p-7 sm:p-9"><p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">01 / Overview</p><h2 class="mt-4 text-2xl font-extrabold">About this project</h2><p class="mt-5 text-sm leading-8 text-slate-300">${escapeHTML(project.overview)}</p><div class="mt-8 rounded-2xl border border-violet-400/15 bg-violet-500/[.06] p-5"><p class="text-xs font-extrabold text-violet-300">Project note</p><p class="mt-2 text-sm leading-7 text-slate-400">${escapeHTML(project.note)}</p></div></section>
+      <section class="rounded-[1.8rem] border border-white/10 bg-[#111827] p-7 sm:p-9"><p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">02 / Project focus</p><h2 class="mt-4 text-2xl font-extrabold">Key features & scope</h2><ul class="mt-6 space-y-3">${list(project.focus)}</ul></section>
     </div>
-    <section class="mt-6 rounded-[1.8rem] border border-white/10 bg-[#111827] p-7 sm:p-9">
-      <p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">03 / Tools & technologies</p>
-      <h2 class="mt-4 text-2xl font-extrabold">Technology stack</h2>
-      <div class="mt-6 flex flex-wrap gap-2">${tags(project.stack)}</div>
-    </section>`;
+    <section class="mt-6 rounded-[1.8rem] border border-white/10 bg-[#111827] p-7 sm:p-9"><p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">03 / Development</p><h2 class="mt-4 text-2xl font-extrabold">Implementation approach</h2><p class="mt-3 text-sm leading-7 text-slate-400">A summary of the development information currently available for this project. More detailed architecture, challenges, and your personal contributions can be added as you provide them.</p><ul class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-3">${list(project.implementation || ['Additional implementation details can be added when confirmed.'])}</ul></section>
+    <section class="mt-6 rounded-[1.8rem] border border-white/10 bg-[#111827] p-7 sm:p-9"><p class="text-xs font-extrabold tracking-[.2em] uppercase text-violet-400">04 / Tools & technologies</p><h2 class="mt-4 text-2xl font-extrabold">Technology stack</h2><div class="mt-6 flex flex-wrap gap-2">${tags(project.stack)}</div></section>`;
   container.classList.add('visible');
 });
