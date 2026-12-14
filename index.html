@@ -7,6 +7,7 @@
   <meta name="description" content="Yamna Maria — Flutter and mobile application developer building thoughtful, reliable digital products." />
   <title>Yamna Maria — Flutter Developer</title>
   <link rel="stylesheet" href="./assets/css/output.css">
+  <link rel="stylesheet" href="./assets/css/projects.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +18,7 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      cursor: pointer;
+      cursor: default;
       border-color: rgba(148, 163, 184, .17) !important;
       background: linear-gradient(145deg, rgba(24, 34, 55, .98), rgba(15, 23, 42, .99)) !important;
       box-shadow: 0 8px 22px rgba(0, 0, 0, .20), 0 2px 5px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .045);
@@ -265,109 +266,72 @@
     <section id="projects" class="py-24 px-5 sm:px-8 bg-[#0D1424] dark:bg-[#0D1424] border-y border-white/[.06]">
       <div class="max-w-7xl mx-auto">
         <div class="flex flex-wrap justify-between items-end gap-6 mb-14 reveal">
-          <div>
-            <p class="text-xs font-extrabold tracking-[.22em] text-violet-400 uppercase">03 / Selected projects</p>
-            <h2 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-[-.06em] text-white">Things I've helped build<span class="text-violet-400">.</span></h2>
-          </div>
+          <div><p class="text-xs font-extrabold tracking-[.22em] text-violet-400 uppercase">03 / Selected projects</p><h2 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-[-.06em] text-white">Things I've helped build<span class="text-violet-400">.</span></h2></div>
           <p class="max-w-sm text-sm leading-7 text-slate-400">A selection of published applications, development work, and academic projects.</p>
         </div>
-
         <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
-          <!-- Flow Diary -->
-          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[340px]" data-card-link="https://www.appbrain.com/app/flow-diary-period-tracker/com.solab.periodtracker" role="link" tabindex="0" aria-label="Open Flow Diary app details">
-            <div class="flex justify-between items-start">
-              <div class="w-14 h-14 rounded-2xl bg-violet-500/15 text-violet-300 grid place-items-center text-2xl"><i class="fa-solid fa-book-open"></i></div>
-              <span class="text-[10px] font-extrabold tracking-widest text-emerald-300">PUBLISHED APP</span>
-            </div>
-            <h3 class="mt-8 text-xl font-extrabold text-white">Flow Diary</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-400">A period-tracking and wellness application with cycle predictions, reminders, offline data, and personal tracking features.</p>
-            <div class="mt-auto pt-7 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Hive</span></div>
-            <p class="mt-5 text-xs font-bold text-slate-400">Previously published · 10K+ downloads</p>
-            <div class="mt-5 flex flex-wrap gap-4 text-xs font-extrabold">
-              <a class="text-violet-300 hover:text-violet-200" href="https://www.appbrain.com/app/flow-diary-period-tracker/com.solab.periodtracker" target="_blank" rel="noopener noreferrer">App details ↗</a>
-              <a class="text-violet-300 hover:text-violet-200" href="https://chrome-stats.com/d/com.solab.periodtracker" target="_blank" rel="noopener noreferrer">App statistics ↗</a>
+          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[390px]">
+            <div class="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#080D1A]"><img src="./assets/images/projects/image_ac8df880.jpg" alt="Flow Diary app screenshots" loading="lazy" class="project-preview"></div>
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-violet-500/15 text-violet-300 grid place-items-center text-xl"><i class="fa-solid fa-book-open"></i></div><span class="text-[10px] font-extrabold tracking-widest text-amber-300">PREVIOUSLY PUBLISHED</span></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">Flow Diary</h3><p class="mt-3 text-sm leading-7 text-slate-400">A period-tracking and wellness application designed to help users follow cycle information, reminders, and personal wellness details.</p>
+            <div class="mt-auto pt-6 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Hive</span></div><p class="mt-4 text-xs font-bold text-slate-400">Previously published · 10K+ downloads</p>
+            <div class="mt-4 flex flex-wrap gap-4 text-xs font-extrabold">
+              <a class="text-violet-300 hover:text-violet-200" href="https://www.appbrain.com/app/flow-diary-period-tracker/com.solab.periodtracker" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>View on AppBrain
+              </a>
+              <a class="text-violet-300 hover:text-violet-200" href="https://chrome-stats.com/d/com.solab.periodtracker" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-chart-line mr-2"></i>View on Chrome-Stats
+              </a>
             </div>
           </article>
-
-          <!-- All Devices Finder -->
-          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[340px]" style="transition-delay:.06s" data-card-link="https://play.google.com/store/apps/details?id=com.richdev.alldevicesfinder" role="link" tabindex="0" aria-label="Open All Devices Finder on Google Play">
-            <div class="flex justify-between items-start">
-              <div class="w-14 h-14 rounded-2xl bg-blue-500/15 text-blue-300 grid place-items-center text-2xl"><i class="fa-solid fa-eye"></i></div>
-              <span class="text-[10px] font-extrabold tracking-widest text-emerald-300">PUBLISHED APP</span>
-            </div>
-            <h3 class="mt-8 text-xl font-extrabold text-white">All Devices Finder</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-400">A device-finding utility featuring IR, Wi-Fi, Bluetooth, and magnetic sensor-based tools, with functionality shaped by Android device hardware.</p>
-            <div class="mt-auto pt-7 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Sensors</span></div>
-            <p class="mt-5 text-xs font-bold text-slate-400">Google Play · 10K+ downloads</p>
-            <div class="mt-5 text-xs font-extrabold"><a class="text-violet-300 hover:text-violet-200" href="https://play.google.com/store/apps/details?id=com.richdev.alldevicesfinder" target="_blank" rel="noopener noreferrer">Google Play ↗</a></div>
+                    <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[390px]" style="transition-delay:0.06s">
+            <div class="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#080D1A]"><img src="./assets/images/projects/w3.jpg" alt="All Devices Finder / Hidden Device Detector app screens" loading="lazy" class="project-preview"></div>
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-300 grid place-items-center text-xl"><i class="fa-solid fa-mobile-screen-button"></i></div><span class="text-[10px] font-extrabold tracking-widest text-emerald-300">PUBLISHED APP</span></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">All Devices Finder</h3>
+            <p class="mt-1 text-xs font-bold text-violet-300">Also known as Hidden Device Detector</p>
+            <p class="mt-3 text-sm leading-7 text-slate-400">A mobile security utility with wired-camera scanning, an infrared scanner with adjustable color filters, and object detection to help users inspect their surroundings for suspicious devices.</p>
+            <div class="mt-auto pt-6 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Camera & IR</span><span class="tag">Device sensors</span></div>
+            <p class="mt-4 text-xs font-bold text-slate-400">Google Play · 10K+ downloads</p>
+            <div class="mt-4 flex flex-wrap gap-4 text-xs font-extrabold"><a class="text-violet-300 hover:text-violet-200" href="https://play.google.com/store/apps/details?id=com.richdev.alldevicesfinder" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-play mr-2"></i>Open in Google Play <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a></div>
           </article>
-
-          <!-- QR Code Kit -->
-          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[340px]" style="transition-delay:.12s" data-card-link="https://play.google.com/store/apps/details?id=com.akrodev.qrcodekit" role="link" tabindex="0" aria-label="Open QR Code Kit on Google Play">
-            <div class="flex justify-between items-start">
-              <div class="w-14 h-14 rounded-2xl bg-fuchsia-500/15 text-fuchsia-300 grid place-items-center text-2xl"><i class="fa-solid fa-qrcode"></i></div>
-              <span class="text-[10px] font-extrabold tracking-widest text-emerald-300">PUBLISHED APP</span>
-            </div>
-            <h3 class="mt-8 text-xl font-extrabold text-white">QR Code Kit</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-400">A mobile QR utility for scanning and generating QR codes, built with a focused and straightforward user experience.</p>
-            <div class="mt-auto pt-7 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag">Hive</span></div>
-            <p class="mt-5 text-xs font-bold text-slate-400">Published mobile application</p>
-            <div class="mt-5 text-xs font-extrabold"><a class="text-violet-300 hover:text-violet-200" href="https://play.google.com/store/apps/details?id=com.akrodev.qrcodekit" target="_blank" rel="noopener noreferrer">Google Play ↗</a></div>
+          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[390px]" style="transition-delay:0.12s">
+            <div class="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#080D1A]"><img src="./assets/images/projects/w8.jpg" alt="QR Code Kit app screenshots" loading="lazy" class="project-preview"></div>
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-fuchsia-500/15 text-fuchsia-300 grid place-items-center text-xl"><i class="fa-solid fa-qrcode"></i></div><span class="text-[10px] font-extrabold tracking-widest text-emerald-300">PUBLISHED APP</span></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">QR Code Kit</h3><p class="mt-3 text-sm leading-7 text-slate-400">A mobile QR utility for scanning and generating QR codes.</p>
+            <div class="mt-auto pt-6 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag">Hive</span></div><p class="mt-4 text-xs font-bold text-slate-400">Published mobile application</p>
+            <div class="mt-4 flex flex-wrap gap-4 text-xs font-extrabold"><a class="text-violet-300 hover:text-violet-200" href="https://play.google.com/store/apps/details?id=com.akrodev.qrcodekit" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-play mr-2"></i>Open in Google Play <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a></div>
           </article>
-
-          <!-- Third Eye -->
-          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[320px]">
-            <div class="flex justify-between items-start">
-              <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-300 grid place-items-center text-2xl"><i class="fa-solid fa-eye-dropper"></i></div>
-              <span class="text-[10px] font-extrabold tracking-widest text-blue-300">DEVELOPMENT</span>
-            </div>
-            <h3 class="mt-8 text-xl font-extrabold text-white">Third Eye</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-400">A separate Flutter application project involving video handling and local settings management with Hive storage.</p>
-            <div class="mt-auto pt-7 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Hive</span></div>
+                    <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[390px]" style="transition-delay:0.00s">
+            <div class="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#080D1A]"><img src="./assets/images/projects/w9.jpg" alt="Third Eye app screenshots" loading="lazy" class="project-preview"></div>
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-300 grid place-items-center text-xl"><i class="fa-solid fa-eye"></i></div><span class="text-[10px] font-extrabold tracking-widest text-emerald-300">DEVELOPMENT</span></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">Third Eye</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-400">A discreet security and recording app featuring intruder alerts, background audio/video recording, and an optional floating preview. Includes a recordings vault with playback controls and practical hidden-camera inspection tips.</p>
+            <div class="mt-auto pt-6 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Background recording</span><span class="tag">Hive</span></div>
+            <p class="mt-4 text-xs font-bold text-slate-400">Development project</p>
           </article>
-
-          <!-- WiFi Hotspot Controller -->
-          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[320px]" style="transition-delay:.06s">
-            <div class="flex justify-between items-start">
-              <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-300 grid place-items-center text-2xl"><i class="fa-solid fa-wifi"></i></div>
-              <span class="text-[10px] font-extrabold tracking-widest text-blue-300">DEVELOPMENT</span>
-            </div>
-            <h3 class="mt-8 text-xl font-extrabold text-white">WiFi Hotspot Controller</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-400">A Flutter application project focused on Wi-Fi hotspot controls and Android platform integration.</p>
-            <div class="mt-auto pt-7 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">Kotlin APIs</span><span class="tag">Hive</span></div>
+          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[390px]" style="transition-delay:0.06s">
+            <div class="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#080D1A]"><img src="./assets/images/projects/w1.jpg" alt="WiFi Hotspot app screenshots" loading="lazy" class="project-preview"></div>
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-300 grid place-items-center text-xl"><i class="fa-solid fa-wifi"></i></div><span class="text-[10px] font-extrabold tracking-widest text-emerald-300">DEVELOPMENT</span></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">WiFi Hotspot</h3><p class="mt-3 text-sm leading-7 text-slate-400">A mobile application project focused on Wi-Fi hotspot functionality.</p>
+            <div class="mt-auto pt-6 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">Dart</span></div><p class="mt-4 text-xs font-bold text-slate-400">Development project</p>
           </article>
-
-          <!-- Hostel Finder -->
-          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[320px]" style="transition-delay:.12s">
-            <div class="flex justify-between items-start">
-              <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 text-indigo-300 grid place-items-center text-2xl"><i class="fa-solid fa-house"></i></div>
-              <span class="text-[10px] font-extrabold tracking-widest text-blue-300">DEVELOPMENT</span>
-            </div>
-            <h3 class="mt-8 text-xl font-extrabold text-white">Hostel Finder</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-400">An Android app project involving Flutter UI development, API integration, and application testing. Not presented as production-ready.</p>
-            <div class="mt-auto pt-7 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">REST APIs</span><span class="tag">Testing</span></div>
+          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[390px]" style="transition-delay:0.12s">
+            <div class="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#080D1A]"><img src="./assets/images/projects/w2.jpg" alt="Phone Cleaner app screenshots" loading="lazy" class="project-preview"></div>
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-300 grid place-items-center text-xl"><i class="fa-solid fa-broom"></i></div><span class="text-[10px] font-extrabold tracking-widest text-emerald-300">DEVELOPMENT</span></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">Phone Cleaner</h3><p class="mt-3 text-sm leading-7 text-slate-400">A mobile utility app concept with phone-cleaning and device-maintenance screens.</p>
+            <div class="mt-auto pt-6 flex flex-wrap gap-2"><span class="tag">Mobile utility</span></div><p class="mt-4 text-xs font-bold text-slate-400">Project showcase</p>
           </article>
-
-          <!-- Food Ordering System -->
-          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[320px]">
-            <div class="flex justify-between items-start">
-              <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-300 grid place-items-center text-2xl"><i class="fa-solid fa-utensils"></i></div>
-              <span class="text-[10px] font-extrabold tracking-widest text-amber-300">ACADEMIC</span>
-            </div>
-            <h3 class="mt-8 text-xl font-extrabold text-white">Food Ordering System</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-400">A food ordering system developed as the final-year project for my BS Computer Science degree.</p>
-            <div class="mt-auto pt-7 flex flex-wrap gap-2"><span class="tag">Academic project</span><span class="tag">Mobile development</span></div>
+          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[390px]" style="transition-delay:0.06s">
+            <div class="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#080D1A]"><img src="./assets/images/projects/w5.jpg" alt="Hostel Finder app screenshots" loading="lazy" class="project-preview"></div>
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-300 grid place-items-center text-xl"><i class="fa-solid fa-house"></i></div><span class="text-[10px] font-extrabold tracking-widest text-emerald-300">DEVELOPMENT</span></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">Hostel Finder</h3><p class="mt-3 text-sm leading-7 text-slate-400">A hostel discovery app project involving Flutter UI development, REST API integration, and application testing.</p>
+            <div class="mt-auto pt-6 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">REST APIs</span><span class="tag">Testing</span></div><p class="mt-4 text-xs font-bold text-slate-400">Development work</p>
           </article>
-
-          <!-- Ramadan App / Sirat-e-Mustaqeem -->
-          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[320px]" style="transition-delay:.06s" data-card-link="https://play.google.com/store/apps/details?id=com.eaglesolutions.siratemustaqeem&amp;pcampaignid=web_share" role="link" tabindex="0" aria-label="Open Sirat-e-Mustaqeem on Google Play">
-            <div class="flex justify-between items-start">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-300 grid place-items-center text-2xl"><i class="fa-solid fa-moon"></i></div>
-            </div>
-            <h3 class="mt-8 text-xl font-extrabold text-white">Sirat-e-Mustaqeem</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-400">Assisted with UI implementation and integrated Quran-related and prayer-time APIs.</p>
-            <div class="mt-auto pt-7 flex flex-wrap gap-2"><span class="tag">Flutter</span><span class="tag">REST API integration</span><span class="tag">JSON</span></div>
-            <div class="mt-5 text-xs font-extrabold"><a class="text-violet-300 hover:text-violet-200" href="https://play.google.com/store/apps/details?id=com.eaglesolutions.siratemustaqeem&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer">View project ↗</a></div>
+          <article class="project-card reveal rounded-[1.6rem] bg-[#111827] border border-white/[.08] p-6 flex flex-col min-h-[390px]" style="transition-delay:0.12s">
+            <div class="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-[#080D1A]"><img src="./assets/images/projects/image_2ea7d4a.jpg" alt="Food Ordering System app screenshots" loading="lazy" class="project-preview"></div>
+            <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-300 grid place-items-center text-xl"><i class="fa-solid fa-utensils"></i></div><span class="text-[10px] font-extrabold tracking-widest text-emerald-300">ACADEMIC</span></div>
+            <h3 class="mt-6 text-xl font-extrabold text-white">Food Ordering System</h3><p class="mt-3 text-sm leading-7 text-slate-400">A food ordering system developed as the final-year project for a BS Computer Science degree.</p>
+            <div class="mt-auto pt-6 flex flex-wrap gap-2"><span class="tag">Academic project</span></div><p class="mt-4 text-xs font-bold text-slate-400">Final-year academic project</p>
           </article>
         </div>
       </div>
@@ -451,20 +415,7 @@
    </main>
   <script src="./assets/js/main.js" defer></script>
   <script>
-    // Make linked project cards clickable while preserving their individual links.
-    document.querySelectorAll('.project-card[data-card-link]').forEach((card) => {
-      const openProject = () => window.open(card.dataset.cardLink, '_blank', 'noopener,noreferrer');
-      card.addEventListener('click', (event) => {
-        if (event.target.closest('a, button')) return;
-        openProject();
-      });
-      card.addEventListener('keydown', (event) => {
-        if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a, button')) {
-          event.preventDefault();
-          openProject();
-        }
-      });
-    });
+    // Project navigation is handled by the clearly labelled links on each card.
   </script>
 </body>
 </html>
